@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Сохранить в Folio",
+  "description": "Сохраняет страницы, их метаданные и изображения в локальную библиотеку Folio для macOS.",
+  "version": "1.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0+7oxbssrukUm4jiXLQbBSI1FHKByV7k2ZEU24kGboa/ppXGnQzYOeOY/swhMVqQmcMGhBYd1am4ZzN/f6oMAhL5r1f52xuoxiIdAFuWDVJZ6yS/5/PCRWslivt3n8q2HcVr+lwLBgTx0hM2LX55ztdn1x+YNkaBgbeHFwJvNeXfH7+oiEEuZ3NUcKKpFltnBE4LNQhfhi3Eqzf7z3zvv7U8MZNOlbEhFckkWSPyQmOQTKNzwdf0a9DIeVKK7yaXgoA3SGdwOyGUHLloWNdQF+rvQN9ZgxVsTwrh3luaOk5qcZgQXDUXoUHOZETelAm4jHpsMhxKdkrv3ci3mxGeewIDAQAB",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "pageCapture",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Сохранить страницу в Folio"
+  },
+  "background": {
+    "service_worker": "save.js"
+  }
+}

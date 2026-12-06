@@ -1,0 +1,170 @@
+[
+  {
+    "file": "stair.jpg",
+    "title": "Линия подъёма",
+    "folder": "Архитектура",
+    "tags": [
+      "бетон",
+      "лестница",
+      "свет"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1200,
+    "pixelHeight": 800,
+    "colorHex": "#684A30"
+  },
+  {
+    "file": "forme.jpg",
+    "title": "Форма в движении",
+    "folder": "Графика",
+    "tags": [
+      "плакат",
+      "типографика",
+      "киноварь"
+    ],
+    "credit": "Folio Studio · оригинальная графика",
+    "pixelWidth": 840,
+    "pixelHeight": 1080,
+    "colorHex": "#EF4E2D"
+  },
+  {
+    "file": "chair.jpg",
+    "title": "Красная консоль",
+    "folder": "Предметы",
+    "tags": [
+      "стул",
+      "металл",
+      "киноварь"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1136,
+    "pixelHeight": 1024,
+    "colorHex": "#B7AFA6"
+  },
+  {
+    "file": "agave.jpg",
+    "title": "Остриё агавы",
+    "folder": "Природа",
+    "tags": [
+      "ботаника",
+      "зелёный",
+      "геометрия"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 860,
+    "pixelHeight": 1024,
+    "colorHex": "#7D8421"
+  },
+  {
+    "file": "terracotta.jpg",
+    "title": "Дом цвета охры",
+    "folder": "Архитектура",
+    "tags": [
+      "терракота",
+      "портал",
+      "свет"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1200,
+    "pixelHeight": 800,
+    "colorHex": "#A73B1F"
+  },
+  {
+    "file": "glass.jpg",
+    "title": "Стеклянное кольцо",
+    "folder": "Предметы",
+    "tags": [
+      "стекло",
+      "каустика",
+      "оливковый"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1024,
+    "pixelHeight": 1024,
+    "colorHex": "#A87B4F"
+  },
+  {
+    "file": "resonance.jpg",
+    "title": "Непрерывная волна",
+    "folder": "Графика",
+    "tags": [
+      "плакат",
+      "линия",
+      "ритм"
+    ],
+    "credit": "Folio Studio · оригинальная графика",
+    "pixelWidth": 850,
+    "pixelHeight": 1040,
+    "colorHex": "#EDDAB0"
+  },
+  {
+    "file": "shore.jpg",
+    "title": "Чёрный берег",
+    "folder": "Природа",
+    "tags": [
+      "вода",
+      "пена",
+      "фактура"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1200,
+    "pixelHeight": 800,
+    "colorHex": "#222A2B"
+  },
+  {
+    "file": "facade.jpg",
+    "title": "Ритм стеклоблоков",
+    "folder": "Архитектура",
+    "tags": [
+      "стекло",
+      "сетка",
+      "фасад"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1024,
+    "pixelHeight": 1024,
+    "colorHex": "#2A4D49"
+  },
+  {
+    "file": "lamp.jpg",
+    "title": "Свет под куполом",
+    "folder": "Предметы",
+    "tags": [
+      "лампа",
+      "дерево",
+      "тень"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 1024,
+    "pixelHeight": 1024,
+    "colorHex": "#612D12"
+  },
+  {
+    "file": "chroma.jpg",
+    "title": "Хроматический круг",
+    "folder": "Графика",
+    "tags": [
+      "плакат",
+      "геометрия",
+      "ультрамарин"
+    ],
+    "credit": "Folio Studio · оригинальная графика",
+    "pixelWidth": 1040,
+    "pixelHeight": 850,
+    "colorHex": "#163DB1"
+  },
+  {
+    "file": "pine.jpg",
+    "title": "Южная сосна",
+    "folder": "Природа",
+    "tags": [
+      "ландшафт",
+      "дерево",
+      "силуэт"
+    ],
+    "credit": "Folio Studio · изображение создано с помощью ИИ",
+    "pixelWidth": 800,
+    "pixelHeight": 1200,
+    "colorHex": "#6B4D2C"
+  }
+]
