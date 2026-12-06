@@ -111,6 +111,41 @@ final class LibraryTests: XCTestCase {
     }
 
     @MainActor
+    func testMovingAnExistingCardChangesItsFolderAndKeepsOneOriginal() async throws {
+        let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
+        let defaults = preferences()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = LibraryStore(root: root, defaults: defaults)
+        let source = try XCTUnwrap(store.createFolder(name: "Исходная"))
+        let destination = try XCTUnwrap(store.createFolder(name: "Новая"))
+        let other = try XCTUnwrap(store.createFolder(name: "Подборка"))
+        let smart = try XCTUnwrap(store.createFolder(name: "Проект", rule: .tag("Проект")))
+        let bytes = try image()
+        await store.importData(bytes, name: "Оригинал.jpg", into: source)
+        let item = try XCTUnwrap(store.items.first)
+        store.updateItem(item.id, title: item.title, tags: [], notes: "Моя заметка")
+        store.add(item.id, to: other)
+
+        store.move(item.id, from: source, to: destination)
+        store.move(item.id, from: destination, to: destination)
+        store.move(item.id, from: destination, to: smart)
+        let reopened = LibraryStore(root: root, defaults: defaults)
+        XCTAssertTrue(reopened.items(in: source).isEmpty)
+        XCTAssertEqual(reopened.items(in: destination).map(\.id), [item.id])
+        XCTAssertEqual(reopened.items(in: other).map(\.id), [item.id])
+        XCTAssertEqual(reopened.items(in: smart).map(\.id), [item.id])
+        XCTAssertEqual(reopened.items.map(\.id), [item.id])
+        XCTAssertEqual(reopened.items.first?.notes, "Моя заметка")
+        XCTAssertEqual(try Data(contentsOf: reopened.originalURL(for: item)), bytes)
+        let objects = try FileManager.default.contentsOfDirectory(atPath: root.appending(path: "Objects").path)
+        XCTAssertEqual(objects, [item.id.uuidString])
+
+        reopened.move(item.id, from: nil, to: source)
+        XCTAssertEqual(reopened.items.first?.folderIDs, [source])
+        XCTAssertEqual(reopened.items(in: smart).map(\.id), [item.id])
+    }
+
+    @MainActor
     func testRemovingStarterKeepsPersonalImportsAcrossLaunches() async throws {
         let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
         let defaults = preferences()

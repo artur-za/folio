@@ -176,6 +176,22 @@ final class LibraryStore {
         if let warning { errorMessage = warning }
     }
 
+    func move(_ id: UUID, from source: UUID?, to destination: UUID) {
+        guard source != destination else { return }
+        guard let folder = folders.first(where: { $0.id == destination && $0.rule == nil }) else {
+            add(id, to: destination)
+            return
+        }
+        edit(id) { item in
+            if let source {
+                item.folderIDs.removeAll { $0 == source }
+                if !item.folderIDs.contains(folder.id) { item.folderIDs.append(folder.id) }
+            } else {
+                item.folderIDs = [folder.id]
+            }
+        }
+    }
+
     func remove(_ id: UUID, from folderID: UUID) {
         edit(id) { $0.folderIDs.removeAll { $0 == folderID } }
     }

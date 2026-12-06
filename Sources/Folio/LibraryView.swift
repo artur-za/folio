@@ -311,7 +311,8 @@ struct LibraryView: View {
                         }
                         if items.isEmpty { emptyState }
                         else {
-                            ReferenceGallery(store: store, items: items, width: width, layout: layout,
+                            ReferenceGallery(store: store, items: items, folderID: folder.flatMap { $0.rule == nil ? $0.id : nil },
+                                             width: width, layout: layout,
                                              open: { searching = false; viewedID = $0.id }, findSimilar: findSimilar)
                         }
                     }.frame(width: width)

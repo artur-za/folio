@@ -9,6 +9,11 @@ enum PlatformDrop {
         // SwiftUI can omit Chromium-specific representations when bridging a file promise.
         // Capture those supplemental fields while its source drag pasteboard is still valid.
         let boardItems = NSPasteboard(name: .drag).pasteboardItems ?? []
+        if let card = LibraryCardDrag.active, card.store === store,
+           boardItems.contains(where: { $0.string(forType: LibraryCardDrag.marker) == card.token }) {
+            if let folderID { store.move(card.itemID, from: card.folderID, to: folderID) }
+            return true
+        }
         let items = providers.enumerated().compactMap { index, provider -> (NSItemProvider, WebSource)? in
             guard types.contains(where: provider.hasItemConformingToTypeIdentifier) else { return nil }
             let source = boardItems.count == providers.count ? WebSource(pasteboardItem: boardItems[index]) : WebSource()

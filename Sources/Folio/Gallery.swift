@@ -3,6 +3,7 @@ import SwiftUI
 struct ReferenceGallery: View {
     let store: LibraryStore
     let items: [LibraryItem]
+    let folderID: UUID?
     let width: CGFloat
     let layout: GalleryLayout
     let open: (LibraryItem) -> Void
@@ -54,7 +55,7 @@ struct ReferenceGallery: View {
         PlatformDragSource(fileURL: store.originalURL(for: item), thumbnail: nil, onClick: { open(item) },
                            onFindSimilar: item.isVideo ? nil : { findSimilar(item) }, loadThumbnail: {
             ArtworkCache.cachedImage(store.thumbnailURL(for: item), maxPixel: layout == .list ? 320 : 640)
-        }, title: item.title)
+        }, title: item.title, libraryCard: (store, item.id, folderID))
     }
 
     private func favorite(_ item: LibraryItem) -> some View {
